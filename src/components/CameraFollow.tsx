@@ -8,9 +8,9 @@ interface CameraFollowProps {
   target: React.RefObject<THREE.Group | null>
 }
 
-const CAMERA_OFFSET = new THREE.Vector3(0, 3.2, 4)
-const LOOK_OFFSET = new THREE.Vector3(0, 0.6, 0)
-const SMOOTH_FACTOR = 0.07
+const CAMERA_OFFSET = new THREE.Vector3(0, 1.8, 3)
+const LOOK_OFFSET = new THREE.Vector3(0, 0.8, 0)
+const SMOOTH_FACTOR = 0.08
 
 export function CameraFollow({ target }: CameraFollowProps) {
   const { camera } = useThree()

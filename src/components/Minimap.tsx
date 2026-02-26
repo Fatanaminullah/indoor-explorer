@@ -12,32 +12,37 @@ interface RoomDef {
 }
 
 const ROOMS: RoomDef[] = [
+  { name: "Loft", x: -4, z: -10, w: 8, h: 4, color: "rgba(220, 200, 160, 0.45)" },
   { name: "Bedroom", x: -14, z: -5, w: 9, h: 10, color: "rgba(190, 170, 210, 0.45)" },
   { name: "Living Room", x: -5, z: -5, w: 10, h: 10, color: "rgba(210, 195, 170, 0.45)" },
   { name: "Kitchen", x: 5, z: -5, w: 9, h: 10, color: "rgba(170, 200, 210, 0.45)" },
 ]
 
-const SCALE = 4.5
+const SCALE = 3.2
 const WORLD_MIN_X = -14
-const WORLD_MIN_Z = -5
+const WORLD_MIN_Z = -10
 
 interface MinimapProps {
-  characterPosRef: React.MutableRefObject<{ x: number; z: number }>
+  characterPosRef: React.MutableRefObject<{ x: number; z: number; y: number }>
   currentRoom: string
 }
 
 export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
-  const [pos, setPos] = useState({ x: 0, z: 0 })
+  const [pos, setPos] = useState({ x: 0, z: 0, y: 0 })
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setPos({ x: characterPosRef.current.x, z: characterPosRef.current.z })
+      setPos({
+        x: characterPosRef.current.x,
+        z: characterPosRef.current.z,
+        y: characterPosRef.current.y,
+      })
     }, 80)
     return () => clearInterval(interval)
   }, [characterPosRef])
 
   const mapWidth = 28 * SCALE
-  const mapHeight = 10 * SCALE
+  const mapHeight = 15 * SCALE
 
   const charX = (pos.x - WORLD_MIN_X) * SCALE
   const charZ = (pos.z - WORLD_MIN_Z) * SCALE
@@ -57,18 +62,33 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
         boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
       }}
     >
-      <div
-        style={{
-          fontSize: 10,
-          fontWeight: 600,
-          color: "rgba(255,255,255,0.5)",
-          fontFamily: "var(--font-geist-sans), sans-serif",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          marginBottom: 8,
-        }}
-      >
-        Floor Plan
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+        <div
+          style={{
+            fontSize: 10,
+            fontWeight: 600,
+            color: "rgba(255,255,255,0.5)",
+            fontFamily: "var(--font-geist-sans), sans-serif",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+          }}
+        >
+          Floor Plan
+        </div>
+        <div
+          style={{
+            fontSize: 9,
+            fontWeight: 600,
+            color: pos.y > 1.5 ? "#ffd699" : "rgba(255,255,255,0.35)",
+            fontFamily: "var(--font-geist-mono), monospace",
+            background: pos.y > 1.5 ? "rgba(255,215,150,0.15)" : "rgba(255,255,255,0.05)",
+            padding: "2px 6px",
+            borderRadius: 4,
+            transition: "all 0.3s ease",
+          }}
+        >
+          {pos.y > 1.5 ? "2F" : "1F"}
+        </div>
       </div>
       <div style={{ position: "relative", width: mapWidth, height: mapHeight }}>
         {ROOMS.map((room) => {
@@ -111,7 +131,7 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
           )
         })}
 
-        {/* Doorway indicators */}
+        {/* Doorway indicators - ground floor */}
         {[(-5 - WORLD_MIN_X) * SCALE, (5 - WORLD_MIN_X) * SCALE].map(
           (dx, i) => (
             <div
@@ -128,6 +148,32 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
             />
           ),
         )}
+
+        {/* Stair indicator */}
+        <div
+          style={{
+            position: "absolute",
+            left: (0.8 - WORLD_MIN_X) * SCALE,
+            top: (-6 - WORLD_MIN_Z) * SCALE,
+            width: 2.6 * SCALE,
+            height: 1 * SCALE,
+            background: "rgba(180, 140, 80, 0.4)",
+            borderRadius: 2,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <span
+            style={{
+              fontSize: 7,
+              color: "rgba(255,255,255,0.5)",
+              fontFamily: "var(--font-geist-sans), sans-serif",
+            }}
+          >
+            Stairs
+          </span>
+        </div>
 
         {/* Character indicator */}
         <div

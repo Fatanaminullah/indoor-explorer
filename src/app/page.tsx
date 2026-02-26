@@ -12,7 +12,7 @@ const Canvas = dynamic(
 )
 
 export default function Home() {
-  const characterPosRef = useRef({ x: 0, z: 0 })
+  const characterPosRef = useRef({ x: 0, z: 0, y: 0 })
   const [currentRoom, setCurrentRoom] = useState("Living Room")
   const [showRoomLabel, setShowRoomLabel] = useState(true)
   const [roomLabelText, setRoomLabelText] = useState("Living Room")
@@ -40,7 +40,7 @@ export default function Home() {
         gl={{ antialias: true, alpha: false }}
         shadows
         camera={{
-          position: [0, 3.2, 4],
+          position: [0, 1.8, 3],
           fov: 55,
           near: 0.1,
           far: 200,
