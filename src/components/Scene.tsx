@@ -27,58 +27,100 @@ interface FurnitureDef {
 }
 
 const LIVING_ROOM: FurnitureDef[] = [
-  { name: "loungeSofa", position: [-0.5, 0, -3.8] },
-  { name: "loungeChairRelax", position: [2, 0, -1.5], rotation: [0, -Math.PI / 2, 0] },
-  { name: "tableCoffeeSquare", position: [-0.5, 0, -1.5] },
-  { name: "rugRound", position: [-0.5, 0.01, -2], scale: 3.5 },
-  { name: "cabinetTelevision", position: [-4.3, 0, 0], rotation: [0, Math.PI / 2, 0] },
-  { name: "televisionModern", position: [-4.3, 1.3, 0], rotation: [0, Math.PI / 2, 0] },
-  { name: "bookcaseClosedWide", position: [-4.3, 0, 3], rotation: [0, Math.PI / 2, 0] },
-  { name: "lampRoundFloor", position: [1.5, 0, -3.8] },
-  { name: "pottedPlant", position: [-4, 0, -3.5] },
-  { name: "sideTable", position: [-2.8, 0, -3.8] },
-  { name: "speaker", position: [-2.8, 1, -3.8] },
-  { name: "ceilingFan", position: [0, 2.7, 0], scale: 1.5 },
-  { name: "bear", position: [0.5, 0.65, -3.6] },
+  { name: "loungeSofa", position: [-1, 0, -4], rotation: [0, -Math.PI / 2, 0] },
+  { name: "loungeChairRelax", position: [-1.4, 0, -2], rotation: [0, -Math.PI / 2, 0] },
+  { name: "tableCoffeeSquare", position: [-2, 0.05, -2.4] },
+  { name: "rugRound", position: [-4.25, 0.01, -1.25], scale: 3.5 },
+  { name: "cabinetTelevision", position: [-4.3, 0, -2], rotation: [0, Math.PI / 2, 0] },
+  { name: "televisionModern", position: [-4.5, 0.63, -2.7], rotation: [0, Math.PI / 2, 0] },
+  { name: "bookcaseClosedWide", position: [-4.3, 0, 3.5], rotation: [0, Math.PI / 2, 0] },
+  { name: "lampRoundFloor", position: [-4.5, 0, -3.75] },
+  { name: "pottedPlant", position: [-4.5, 0, -1.5] },
+  { name: "ceilingFan", position: [0, 2.8, 0], scale: 1.5 },
   { name: "plantSmall2", position: [2.5, 0, 4] },
 ]
 
 const KITCHEN: FurnitureDef[] = [
+  // Base cabinets flush against back wall, touching each other
   { name: "kitchenCabinet", position: [6.5, 0, -4] },
-  { name: "kitchenCabinetDrawer", position: [8.5, 0, -4] },
-  { name: "kitchenSink", position: [10.5, 0, -4] },
-  { name: "kitchenStoveElectric", position: [12.5, 0, -4] },
-  { name: "kitchenFridgeLarge", position: [13.3, 0, -3.5], rotation: [0, -Math.PI / 2, 0] },
-  { name: "hoodModern", position: [12.5, 2.5, -4.5] },
-  { name: "kitchenCabinetUpper", position: [6.5, 2.5, -4.6] },
-  { name: "kitchenCabinetUpperDouble", position: [9, 2.5, -4.6] },
-  { name: "kitchenCoffeeMachine", position: [6.5, 1.5, -3.7] },
-  { name: "toaster", position: [8.5, 1.5, -3.7] },
-  { name: "table", position: [9, 0, 2] },
-  { name: "chair", position: [7.5, 0, 2], rotation: [0, Math.PI / 2, 0] },
-  { name: "chair", position: [10.5, 0, 2], rotation: [0, -Math.PI / 2, 0] },
-  { name: "chair", position: [9, 0, 0.5] },
-  { name: "chair", position: [9, 0, 3.5], rotation: [0, Math.PI, 0] },
-  { name: "trashcan", position: [13, 0, 4] },
-  { name: "kitchenBlender", position: [10.5, 1.5, -3.7] },
+  { name: "kitchenCabinetDrawer", position: [7.3, 0, -4] },
+  { name: "kitchenSink", position: [8.1, 0, -4] },
+  { name: "kitchenCabinetDrawer", position: [8.9, 0, -4] },
+  { name: "kitchenStoveElectric", position: [9.7, 0, -4] },
+  { name: "kitchenCabinet", position: [10.55, 0, -4] },
+
+  // Fridge against right wall
+  { name: "kitchenFridgeLarge", position: [12.5, 0, -4] },
+
+  // Counter appliances sitting ON the counter (y ≈ 0.9 at scale 2)
+  { name: "kitchenCoffeeMachine", position: [6.7, 0.85, -4.2] },
+  { name: "toaster", position: [7.75, 0.85, -4.2] },
+  { name: "kitchenBlender", position: [9.2, 0.85, -4.2] },
+
+  // Upper cabinets on the wall above the counter
+  { name: "kitchenCabinetUpper", position: [6.5, 1.6, -4.6] },
+  { name: "kitchenCabinetUpperDouble", position: [7.3, 1.6, -4.6] },
+  { name: "kitchenCabinetUpper", position: [8.1, 1.6, -4.6] },
+  { name: "kitchenCabinetUpperDouble", position: [8.9, 1.6, -4.6] },
+  { name: "kitchenCabinetUpperDouble", position: [9.7, 1.6, -4.6] },
+  { name: "kitchenCabinetUpper", position: [10.55, 1.6, -4.6] },
+
+  // Hood above stove
+  { name: "hoodModern", position: [9.7, 1.48, -4.3] },
+
+  // Dining area — rug first, then table, then 6 chairs tight around it
+  { name: "table", position: [9.5, 0, 2.2] },
+  { name: "chair", position: [9.5, 0, 2], rotation: [0, Math.PI / 2, 0] },
+  { name: "chair", position: [11.0, 0, 1.7], rotation: [0, -Math.PI / 2, 0] },
+  // Short ends
+  { name: "chair", position: [9.8, 0, 1.1] },
+  { name: "chair", position: [10.7, 0, 1.1] },
+  // Long sides (2 chairs each)
+  { name: "chair", position: [10, 0, 2.5], rotation: [0, Math.PI, 0] },
+  { name: "chair", position: [10.7, 0, 2.5], rotation: [0, Math.PI, 0] },
+
+  // Kitchen bar stools along the counter edge (like a breakfast bar)
+  { name: "stoolBar", position: [8.5, 0, -3.2] },
+  { name: "stoolBar", position: [9.5, 0, -3.2] },
+  { name: "stoolBar", position: [10.5, 0, -3.2] },
+
+  // Decor
+  { name: "trashcan", position: [12, 0, -4.6] },
 ]
 
 const BEDROOM: FurnitureDef[] = [
-  { name: "bedDouble", position: [-9.5, 0, -3.5] },
-  { name: "cabinetBed", position: [-6.5, 0, -4] },
-  { name: "cabinetBedDrawer", position: [-12.5, 0, -4] },
-  { name: "lampSquareTable", position: [-6.5, 1, -4] },
-  { name: "desk", position: [-13, 0, 2], rotation: [0, Math.PI / 2, 0] },
-  { name: "chairDesk", position: [-11.5, 0, 2], rotation: [0, -Math.PI / 2, 0] },
-  { name: "laptop", position: [-13, 1.5, 2] },
-  { name: "bookcaseOpen", position: [-13, 0, -1], rotation: [0, Math.PI / 2, 0] },
-  { name: "coatRackStanding", position: [-6, 0, 3.5] },
-  { name: "rugRectangle", position: [-9.5, 0.01, 0], scale: 3 },
-  { name: "pillow", position: [-9, 0.9, -3.5] },
-  { name: "pillowBlue", position: [-10, 0.9, -3.2] },
-  { name: "bear", position: [-8.5, 0.9, -2.8] },
-  { name: "plantSmall1", position: [-13, 0, -3.5] },
-  { name: "lampWall", position: [-13.5, 2.5, 2] },
+  // Bed pulled forward so it doesn't clip the back wall at z=-5
+  { name: "bedDouble", position: [-10.25, 0, -2.2] },
+
+  // Bear on the back wall above bed, pulled forward so it doesn't clip
+  { name: "bear", position: [-9.75, 2, -4.2], scale: 2.5 },
+
+  // Nightstands flush beside bed (bed edges ~x=-8.5 to x=-10.5)
+  { name: "cabinetBedDrawer", position: [-8, 0, -4] },
+  { name: "lampSquareTable", position: [-7.89, 0.52, -4.1] },
+  { name: "cabinetBedDrawer", position: [-11, 0, -4] },
+  { name: "lampSquareTable", position: [-10.89, 0.52, -4.1] },
+
+  // Rug in front of bed
+  { name: "rugRectangle", position: [-11, 0.01, -0.75], scale: 2.2 },
+
+  // Desk area on left wall closer to bed area
+  { name: "desk", position: [-13, 0, 1.5], rotation: [0, Math.PI / 2, 0] },
+  { name: "chairDesk", position: [-12.35, 0, 0.8], rotation: [0, -Math.PI / 2, 0] },
+  { name: "laptop", position: [-13, 0.76, 1.25], rotation: [0, Math.PI / 2, 0] },
+  { name: "lampWall", position: [-13.88, 1.5, 1.2] },
+
+  // Bookcase on left wall
+  { name: "bookcaseOpen", position: [-13.2, 0, -1], rotation: [0, Math.PI / 2, 0] },
+
+  // L-shaped sofa in bottom-left corner
+  { name: "loungeSofaCorner", position: [-12, 0, -3], rotation: [0, Math.PI / 2, 0] },
+  { name: "tableCoffeeSquare", position: [-12, 0, -3] },
+
+  // Decor
+  { name: "plantSmall1", position: [-13.2, 0, -4.2] },
+  { name: "coatRackStanding", position: [-6, 0, 4] },
+  { name: "pottedPlant", position: [-6, 0, -4] },
 ]
 
 const LOFT: FurnitureDef[] = [
@@ -281,7 +323,7 @@ export function Scene({ onRoomChange, characterPosRef }: SceneProps) {
 
       {/* ─── LIVING ROOM LIGHTS ─── */}
       <pointLight position={[0, h - 0.3, 0]} intensity={1} color="#ffe4c4" distance={14} decay={2} castShadow />
-      <pointLight position={[1.5, 1.5, -3.8]} intensity={0.6} color="#ffd699" distance={6} decay={2} />
+      <pointLight position={[2, 1.5, -2.5]} intensity={0.6} color="#ffd699" distance={6} decay={2} />
 
       {/* ─── KITCHEN LIGHTS ─── */}
       <pointLight position={[9.5, h - 0.3, 0]} intensity={1} color="#e8f0ff" distance={14} decay={2} castShadow />
@@ -290,7 +332,7 @@ export function Scene({ onRoomChange, characterPosRef }: SceneProps) {
       {/* ─── BEDROOM LIGHTS ─── */}
       <pointLight position={[-9.5, h - 0.3, 0]} intensity={0.7} color="#ffe4c4" distance={14} decay={2} castShadow />
       <pointLight position={[-6.5, 1.5, -4]} intensity={0.4} color="#ffcc80" distance={5} decay={2} />
-      <pointLight position={[-13, 2.5, 2]} intensity={0.3} color="#ffe0a0" distance={4} decay={2} />
+      <pointLight position={[-13.5, 1.6, 1.2]} intensity={0.45} color="#ffe0a0" distance={6} decay={2} />
 
       {/* ─── LOFT LIGHTS ─── */}
       <pointLight position={[0, 5.5, -8]} intensity={1} color="#ffe4c4" distance={10} decay={2} castShadow />
@@ -382,7 +424,7 @@ export function Scene({ onRoomChange, characterPosRef }: SceneProps) {
       {/* ─── CHARACTER ─── */}
       <Character
         ref={characterRef}
-        scale={0.1}
+        scale={0.2}
         onRoomChange={onRoomChange}
         positionRef={characterPosRef}
       />
