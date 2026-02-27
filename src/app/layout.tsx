@@ -35,7 +35,7 @@ export const metadata: Metadata = {
       "Walk through cozy 3D indoor spaces in your browser. Explore furnished rooms in this interactive WebGL experience.",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Indoor Explorer — 3D interactive indoor space exploration",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Indoor Explorer — Explore 3D Spaces in Your Browser",
     description:
       "Walk through cozy 3D indoor spaces in your browser. Interactive WebGL experience.",
-    images: ["/opengraph-image.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
