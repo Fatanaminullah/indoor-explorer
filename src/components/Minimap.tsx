@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, type MutableRefObject } from "react"
 
 interface RoomDef {
   name: string
@@ -18,17 +18,20 @@ const ROOMS: RoomDef[] = [
   { name: "Kitchen", x: 5, z: -5, w: 9, h: 10, color: "rgba(170, 200, 210, 0.45)" },
 ]
 
-const SCALE = 3.2
+const WORLD_WIDTH = 28
+const WORLD_HEIGHT = 15
+const DEFAULT_SCALE = 8
 const WORLD_MIN_X = -14
 const WORLD_MIN_Z = -10
 
 interface MinimapProps {
-  characterPosRef: React.MutableRefObject<{ x: number; z: number; y: number }>
+  characterPosRef: MutableRefObject<{ x: number; z: number; y: number }>
   currentRoom: string
 }
 
 export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
   const [pos, setPos] = useState({ x: 0, z: 0, y: 0 })
+  const [scale, setScale] = useState(DEFAULT_SCALE)
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -41,23 +44,45 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
     return () => clearInterval(interval)
   }, [characterPosRef])
 
-  const mapWidth = 28 * SCALE
-  const mapHeight = 15 * SCALE
+  useEffect(() => {
+    const update = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
 
-  const charX = (pos.x - WORLD_MIN_X) * SCALE
-  const charZ = (pos.z - WORLD_MIN_Z) * SCALE
+      const targetW = Math.min(360, Math.max(220, Math.round(vw * 0.34)))
+      const targetH = Math.min(240, Math.max(150, Math.round(vh * 0.22)))
+
+      const next = Math.min(targetW / WORLD_WIDTH, targetH / WORLD_HEIGHT)
+      const clamped = Math.min(11, Math.max(5.5, next))
+      setScale(Number(clamped.toFixed(2)))
+    }
+
+    update()
+    window.addEventListener("resize", update)
+    return () => window.removeEventListener("resize", update)
+  }, [])
+
+  const mapWidth = WORLD_WIDTH * scale
+  const mapHeight = WORLD_HEIGHT * scale
+
+  const charX = (pos.x - WORLD_MIN_X) * scale
+  const charZ = (pos.z - WORLD_MIN_Z) * scale
+
+  const headerFontSize = Math.round(Math.min(13, Math.max(11, scale * 1.45)))
+  const roomFontSize = Math.round(Math.min(12, Math.max(9, scale * 1.2)))
+  const badgeFontSize = Math.round(Math.min(10, Math.max(9, scale * 1.05)))
 
   return (
     <div
       style={{
         position: "absolute",
-        top: 24,
-        right: 24,
+        top: 16,
+        right: 16,
         background: "rgba(15, 15, 20, 0.78)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
-        borderRadius: 14,
-        padding: 14,
+        borderRadius: 16,
+        padding: 16,
         border: "1px solid rgba(255,255,255,0.1)",
         boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
       }}
@@ -65,7 +90,7 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
         <div
           style={{
-            fontSize: 10,
+            fontSize: headerFontSize,
             fontWeight: 600,
             color: "rgba(255,255,255,0.5)",
             fontFamily: "var(--font-geist-sans), sans-serif",
@@ -77,7 +102,7 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
         </div>
         <div
           style={{
-            fontSize: 9,
+            fontSize: badgeFontSize,
             fontWeight: 600,
             color: pos.y > 1.5 ? "#ffd699" : "rgba(255,255,255,0.35)",
             fontFamily: "var(--font-geist-mono), monospace",
@@ -98,10 +123,10 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
               key={room.name}
               style={{
                 position: "absolute",
-                left: (room.x - WORLD_MIN_X) * SCALE,
-                top: (room.z - WORLD_MIN_Z) * SCALE,
-                width: room.w * SCALE,
-                height: room.h * SCALE,
+                left: (room.x - WORLD_MIN_X) * scale,
+                top: (room.z - WORLD_MIN_Z) * scale,
+                width: room.w * scale,
+                height: room.h * scale,
                 background: isActive ? room.color : "rgba(50, 50, 60, 0.35)",
                 border: isActive
                   ? "1.5px solid rgba(255,255,255,0.45)"
@@ -113,16 +138,22 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
               <span
                 style={{
                   position: "absolute",
-                  top: "50%",
+                  top: 3,
                   left: "50%",
-                  transform: "translate(-50%, -50%)",
-                  fontSize: 8,
+                  transform: "translateX(-50%)",
+                  width: "calc(100% - 6px)",
+                  textAlign: "center",
+                  fontSize: roomFontSize,
                   fontFamily: "var(--font-geist-sans), sans-serif",
                   color: isActive ? "#fff" : "rgba(255,255,255,0.35)",
-                  whiteSpace: "nowrap",
                   fontWeight: isActive ? 600 : 400,
                   letterSpacing: "0.04em",
                   transition: "all 0.4s ease",
+                  lineHeight: 1.05,
+                  whiteSpace: "normal",
+                  wordBreak: "break-word",
+                  textShadow: "0 1px 10px rgba(0,0,0,0.55)",
+                  userSelect: "none",
                 }}
               >
                 {room.name}
@@ -132,16 +163,16 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
         })}
 
         {/* Doorway indicators - ground floor */}
-        {[(-5 - WORLD_MIN_X) * SCALE, (5 - WORLD_MIN_X) * SCALE].map(
+        {[(-5 - WORLD_MIN_X) * scale, (5 - WORLD_MIN_X) * scale].map(
           (dx, i) => (
             <div
               key={`door-${i}`}
               style={{
                 position: "absolute",
                 left: dx - 1,
-                top: (-1.2 - WORLD_MIN_Z) * SCALE,
+                top: (-1.2 - WORLD_MIN_Z) * scale,
                 width: 2,
-                height: 2.4 * SCALE,
+                height: 2.4 * scale,
                 background: "rgba(255, 200, 100, 0.5)",
                 borderRadius: 1,
               }}
@@ -153,10 +184,10 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
         <div
           style={{
             position: "absolute",
-            left: (0.8 - WORLD_MIN_X) * SCALE,
-            top: (-6 - WORLD_MIN_Z) * SCALE,
-            width: 2.6 * SCALE,
-            height: 1 * SCALE,
+            left: (0.8 - WORLD_MIN_X) * scale,
+            top: (-6 - WORLD_MIN_Z) * scale,
+            width: 2.6 * scale,
+            height: 1 * scale,
             background: "rgba(180, 140, 80, 0.4)",
             borderRadius: 2,
             display: "flex",
@@ -166,7 +197,7 @@ export function Minimap({ characterPosRef, currentRoom }: MinimapProps) {
         >
           <span
             style={{
-              fontSize: 7,
+              fontSize: Math.round(Math.min(10, Math.max(8, scale * 1.05))),
               color: "rgba(255,255,255,0.5)",
               fontFamily: "var(--font-geist-sans), sans-serif",
             }}
