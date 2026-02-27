@@ -288,9 +288,10 @@ function renderFurniture(
 interface SceneProps {
   onRoomChange?: (room: string) => void
   characterPosRef?: React.MutableRefObject<{ x: number; z: number; y: number }>
+  joystickRef?: React.MutableRefObject<{ x: number; y: number }>
 }
 
-export function Scene({ onRoomChange, characterPosRef }: SceneProps) {
+export function Scene({ onRoomChange, characterPosRef, joystickRef }: SceneProps) {
   const characterRef = useRef<THREE.Group>(null)
   const h = WALL_HEIGHT
   const t = WALL_THICKNESS
@@ -427,6 +428,7 @@ export function Scene({ onRoomChange, characterPosRef }: SceneProps) {
         scale={0.2}
         onRoomChange={onRoomChange}
         positionRef={characterPosRef}
+        joystickRef={joystickRef}
       />
     </>
   )

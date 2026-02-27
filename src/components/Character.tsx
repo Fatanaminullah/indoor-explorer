@@ -70,10 +70,11 @@ interface CharacterProps {
   scale?: number
   onRoomChange?: (room: string) => void
   positionRef?: React.MutableRefObject<{ x: number; z: number; y: number }>
+  joystickRef?: React.MutableRefObject<{ x: number; y: number }>
 }
 
 export const Character = forwardRef<THREE.Group, CharacterProps>(
-  function Character({ scale = 0.1, onRoomChange, positionRef }, ref) {
+  function Character({ scale = 0.1, onRoomChange, positionRef, joystickRef }, ref) {
     const groupRef = useRef<THREE.Group>(null!)
     const [isWalking, setIsWalking] = useState(false)
     const keys = useKeyboard()
@@ -97,6 +98,16 @@ export const Character = forwardRef<THREE.Group, CharacterProps>(
         direction.x -= 1
       if (keys.current.has("ArrowRight") || keys.current.has("d") || keys.current.has("D"))
         direction.x += 1
+
+      if (joystickRef) {
+        const jx = joystickRef.current.x
+        const jy = joystickRef.current.y
+        const deadzone = 0.15
+        if (Math.abs(jx) > deadzone || Math.abs(jy) > deadzone) {
+          direction.x += jx
+          direction.z += jy
+        }
+      }
 
       const isMoving = direction.length() > 0
       const curY = groupRef.current.position.y

@@ -5,17 +5,37 @@ import dynamic from "next/dynamic"
 import { Scene } from "@/components/Scene"
 import { ControlsOverlay } from "@/components/ControlsOverlay"
 import { Minimap } from "@/components/Minimap"
+import { Joystick } from "@/components/Joystick"
 
 const Canvas = dynamic(
   () => import("@react-three/fiber").then((mod) => mod.Canvas),
   { ssr: false },
 )
 
+function useIsTouchDevice() {
+  const [isTouch, setIsTouch] = useState(false)
+
+  useEffect(() => {
+    const check = () => {
+      setIsTouch(
+        "ontouchstart" in window || navigator.maxTouchPoints > 0,
+      )
+    }
+    check()
+    window.addEventListener("resize", check)
+    return () => window.removeEventListener("resize", check)
+  }, [])
+
+  return isTouch
+}
+
 export default function Home() {
   const characterPosRef = useRef({ x: 0, z: 0, y: 0 })
+  const joystickRef = useRef({ x: 0, y: 0 })
   const [currentRoom, setCurrentRoom] = useState("Living Room")
   const [showRoomLabel, setShowRoomLabel] = useState(true)
   const [roomLabelText, setRoomLabelText] = useState("Living Room")
+  const isTouch = useIsTouchDevice()
 
   useEffect(() => {
     setRoomLabelText(currentRoom)
@@ -52,6 +72,7 @@ export default function Home() {
           <Scene
             onRoomChange={setCurrentRoom}
             characterPosRef={characterPosRef}
+            joystickRef={joystickRef}
           />
         </Suspense>
       </Canvas>
@@ -79,7 +100,11 @@ export default function Home() {
         {roomLabelText}
       </div>
 
-      <ControlsOverlay />
+      {isTouch ? (
+        <Joystick directionRef={joystickRef} />
+      ) : (
+        <ControlsOverlay />
+      )}
 
       <Minimap
         characterPosRef={characterPosRef}
