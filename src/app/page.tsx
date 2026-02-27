@@ -29,6 +29,32 @@ function useIsTouchDevice() {
   return isTouch
 }
 
+function useVisualViewportHeight() {
+  const [height, setHeight] = useState<number | null>(null)
+
+  useEffect(() => {
+    const vv = window.visualViewport
+
+    const update = () => {
+      const h = Math.round(vv?.height ?? window.innerHeight)
+      setHeight(h)
+    }
+
+    update()
+    window.addEventListener("resize", update)
+    vv?.addEventListener("resize", update)
+    vv?.addEventListener("scroll", update)
+
+    return () => {
+      window.removeEventListener("resize", update)
+      vv?.removeEventListener("resize", update)
+      vv?.removeEventListener("scroll", update)
+    }
+  }, [])
+
+  return height
+}
+
 export default function Home() {
   const characterPosRef = useRef({ x: 0, z: 0, y: 0 })
   const joystickRef = useRef({ x: 0, y: 0 })
@@ -36,6 +62,7 @@ export default function Home() {
   const [showRoomLabel, setShowRoomLabel] = useState(true)
   const [roomLabelText, setRoomLabelText] = useState("Living Room")
   const isTouch = useIsTouchDevice()
+  const visualHeight = useVisualViewportHeight()
 
   useEffect(() => {
     setRoomLabelText(currentRoom)
@@ -48,9 +75,11 @@ export default function Home() {
     <div
       style={{
         position: "fixed",
-        inset: 0,
+        top: 0,
+        left: 0,
         width: "100vw",
-        height: "100vh",
+        height: visualHeight ? `${visualHeight}px` : "100dvh",
+        minHeight: "100vh",
         margin: 0,
         padding: 0,
         overflow: "hidden",

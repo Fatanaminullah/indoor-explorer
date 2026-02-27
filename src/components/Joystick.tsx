@@ -106,8 +106,8 @@ export function Joystick({ directionRef, size = 120 }: JoystickProps) {
       onTouchStart={handleTouchStart}
       style={{
         position: "absolute",
-        bottom: 32,
-        right: 32,
+        bottom: "calc(24px + env(safe-area-inset-bottom))",
+        right: "calc(24px + env(safe-area-inset-right))",
         width: size,
         height: size,
         borderRadius: "50%",
